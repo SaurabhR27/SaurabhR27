@@ -5,3 +5,9 @@
 .project:hover .project-shot{transform:scale(1.045)}
 .project-visual.has-shot:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,22,.35),transparent 38%,rgba(10,10,22,.38));pointer-events:none;z-index:0}
 .project-visual.has-shot .visual-tag,.project-visual.has-shot .visual-caption{z-index:1}
+
+/* Profile portrait from the repository assets */
+.hero-art.hero-photo-wrap{display:flex;align-items:center;justify-content:center;min-height:540px;overflow:visible}
+.hero-profile-photo{position:relative;z-index:1;width:min(78%,390px);height:500px;object-fit:cover;object-position:center 22%;border-radius:190px 190px 28px 28px;border:1px solid rgba(190,170,255,.55);box-shadow:0 0 0 10px rgba(151,115,255,.08),0 24px 80px rgba(0,0,0,.42),0 0 70px rgba(151,115,255,.18)}
+.hero-photo-wrap .orb,.hero-photo-wrap .orbit{z-index:0}
+@media(max-width:760px){.hero-art.hero-photo-wrap{min-height:390px;margin-top:20px}.hero-profile-photo{width:min(78%,300px);height:390px}}
