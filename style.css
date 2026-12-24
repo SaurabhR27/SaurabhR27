@@ -374,3 +374,51 @@ main:before{
  .toolkit:before,.credentials:before{width:130px;height:130px;opacity:.25}
 }
 @media(prefers-reduced-motion:reduce){main:before{filter:none}}
+
+
+/* ===== Smooth cinematic transitions + animated aurora atmosphere ===== */
+@keyframes auroraDrift{
+  0%,100%{transform:translate3d(-2%,0,0) scale(1);opacity:.55}
+  50%{transform:translate3d(3%,2%,0) scale(1.08);opacity:.82}
+}
+@keyframes ambientSweep{
+  0%{background-position:0% 50%,100% 50%,50% 0%}
+  50%{background-position:100% 50%,0% 50%,50% 100%}
+  100%{background-position:0% 50%,100% 50%,50% 0%}
+}
+main:after{
+  content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(ellipse at 18% 28%,rgba(110,83,255,.13),transparent 34%),
+   radial-gradient(ellipse at 78% 42%,rgba(42,204,239,.11),transparent 32%),
+   radial-gradient(ellipse at 55% 82%,rgba(255,177,104,.07),transparent 28%);
+  background-size:150% 150%,150% 150%,150% 150%;
+  animation:ambientSweep 28s ease-in-out infinite;
+  filter:blur(12px);
+}
+.hero:before,.hero:after,.about:after,.toolkit:after,.credentials:after{
+  animation:auroraDrift 13s ease-in-out infinite;
+}
+.section-kicker,.section-heading,.about-grid,.stat-strip,.tool-grid,.skill-cloud,.databricks-badges,.credential-grid,.project-grid,.contact-inner{
+  transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1),filter .65s ease;
+}
+.reveal-on-scroll{opacity:0;transform:translateY(26px);filter:blur(5px)}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0);filter:blur(0)}
+.project,.tool,.credential-card,.databricks-badge,.stat-strip{
+  transition:transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .35s ease,border-color .35s ease,background-color .35s ease;
+}
+.project:hover,.tool:hover,.credential-card:hover,.databricks-badge:hover{
+  box-shadow:0 24px 58px rgba(0,0,0,.34),0 0 30px rgba(75,190,255,.13);
+}
+.nav-links a:not(.nav-cta){position:relative}
+.nav-links a:not(.nav-cta):after{
+  content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;
+  background:linear-gradient(90deg,#45d6ff,#a78bfa);transition:right .3s ease;
+}
+.nav-links a:not(.nav-cta):hover:after{right:0}
+.btn,.text-link,.project-links a{transition:transform .25s ease,color .25s ease,background-color .25s ease,box-shadow .25s ease}
+.btn:hover,.text-link:hover,.project-links a:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){
+ main:after,.hero:before,.hero:after,.about:after,.toolkit:after,.credentials:after{animation:none!important}
+ .reveal-on-scroll{opacity:1;transform:none;filter:none}
+}
