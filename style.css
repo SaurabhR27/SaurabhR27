@@ -422,3 +422,9 @@ main:after{
  main:after,.hero:before,.hero:after,.about:after,.toolkit:after,.credentials:after{animation:none!important}
  .reveal-on-scroll{opacity:1;transform:none;filter:none}
 }
+
+
+/* Keep the animated aurora layer inside the main content; never spill below the footer. */
+main:after{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.footer{position:relative;z-index:2;margin:0;padding-bottom:0;min-height:95px}
+html,body{min-height:100%;margin-bottom:0}
