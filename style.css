@@ -185,3 +185,28 @@ a:hover{ text-shadow:0 0 16px rgba(90,208,255,.28)}
  .contact-decoration.contact-profile-link .profile-link-label{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){.hero-sr-mark{animation:none;transform:none}.contact-decoration.contact-profile-link{transition:none}}
+
+/* ===== Skills and verified learning credentials ===== */
+.skill-cloud{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px}
+.skill-cloud span{padding:10px 14px;border:1px solid rgba(69,214,255,.2);border-radius:999px;background:linear-gradient(135deg,rgba(113,98,255,.13),rgba(42,190,226,.07));color:#dcecff;font:10px var(--mono);letter-spacing:.3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.credential-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.credential-card{min-height:165px;padding:22px;border:1px solid rgba(132,183,255,.22);border-radius:17px;background:linear-gradient(145deg,rgba(25,35,66,.78),rgba(13,20,39,.82));box-shadow:0 16px 38px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .25s ease,border-color .25s ease}
+.credential-card:hover{transform:translateY(-5px);border-color:rgba(69,214,255,.45)}
+.credential-type{font:8px var(--mono);letter-spacing:1px;color:#65dff3;line-height:1.7}
+.credential-card h3{font-size:14px;line-height:1.5;margin:13px 0 8px;color:#f1f4ff}
+.credential-card p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+.credential-growth{border-color:rgba(255,189,112,.24)}
+.credential-growth .credential-type{color:#ffbd70}
+.credential-link{margin-top:25px}
+@media(max-width:850px){.credential-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.credential-grid{grid-template-columns:1fr}.credential-card{min-height:0}.skill-cloud{gap:8px}.skill-cloud span{font-size:9px;padding:9px 11px}}
+
+/* Landscape crop for the linked profile artwork in the contact section */
+.contact-decoration.contact-profile-link{
+  width:min(39vw,470px);height:min(27vw,315px);aspect-ratio:1.48/1;
+  border-radius:24px;right:7%;
+}
+.contact-decoration.contact-profile-link img{width:100%;height:100%;object-fit:cover;object-position:center 48%}
+@media(max-width:850px){
+ .contact-decoration.contact-profile-link{width:min(84vw,440px);height:auto;aspect-ratio:1.48/1;margin:34px auto 0}
+}
