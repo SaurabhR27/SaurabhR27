@@ -67,3 +67,49 @@ body{perspective:1400px}
 .section.container>.section-heading{transform:translateZ(18px)}
 @media(hover:none),(max-width:760px){.project,.tool,.hero-art,.stat-strip{animation:none;translate:none}.project:hover,.tool:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.project,.tool,.hero-art,.stat-strip{animation:none!important;translate:none!important}}
+
+/* ===== Modern luminous palette: aurora violet, electric cyan, warm amber ===== */
+:root{
+ --bg:#080b18;--surface:#10172b;--surface-2:#151e35;
+ --accent:#a78bfa;--accent-2:#45d6ff;--accent-3:#ffbd70;
+ --card-glow:rgba(110,130,255,.28);--card-edge:rgba(133,191,255,.24);
+}
+body{
+ background-color:#080b18;
+ background-image:
+  radial-gradient(ellipse at 12% 8%,rgba(91,78,210,.22),transparent 34%),
+  radial-gradient(ellipse at 88% 22%,rgba(30,174,215,.15),transparent 30%),
+  radial-gradient(ellipse at 55% 78%,rgba(143,76,207,.13),transparent 38%);
+ color:#eef3ff;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.18;
+ background-image:linear-gradient(rgba(130,170,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(130,170,255,.045) 1px,transparent 1px);
+ background-size:52px 52px;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+.hero:before{background:radial-gradient(circle,rgba(126,94,255,.34),rgba(65,200,255,.12) 38%,transparent 70%);filter:blur(30px)}
+.hero:after{background:radial-gradient(circle,rgba(45,203,255,.22),rgba(174,94,255,.12) 40%,transparent 72%);filter:blur(34px)}
+.project,.tool,.data-card,.chart-card,.stat-strip{
+ border-color:rgba(132,183,255,.24);
+ background-color:rgba(17,25,48,.72);
+ background-image:linear-gradient(145deg,rgba(155,180,255,.10),rgba(255,255,255,.018) 48%,rgba(66,206,255,.035));
+ box-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.13),0 0 24px rgba(96,111,255,.07);
+}
+.project:after,.tool:after{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+ background:linear-gradient(135deg,rgba(177,147,255,.52),rgba(69,214,255,.18) 48%,rgba(255,189,112,.22));
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.48;
+}
+.project:hover,.tool:hover{
+ box-shadow:0 28px 65px rgba(0,0,0,.36),0 0 32px rgba(87,170,255,.18),0 0 58px rgba(151,102,255,.12);
+}
+.project:before,.tool:before,.data-card:before,.chart-card:before{
+ background:radial-gradient(440px circle at var(--mx,50%) var(--my,50%),rgba(80,211,255,.20),rgba(164,117,255,.14) 28%,transparent 62%);
+}
+.btn-primary,.button-primary{
+ box-shadow:0 0 22px rgba(116,106,255,.28),0 8px 25px rgba(0,0,0,.18);
+}
+a:hover{ text-shadow:0 0 16px rgba(90,208,255,.28)}
+::selection{background:rgba(95,191,255,.35);color:#fff}
+@media(prefers-reduced-motion:reduce){body:before{display:none}}
