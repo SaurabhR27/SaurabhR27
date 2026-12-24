@@ -36,3 +36,34 @@ body{perspective:1400px}
 .contact-section{isolation:isolate}.contact-decoration{filter:drop-shadow(0 0 32px rgba(151,92,255,.3));transform:translateZ(45px)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.hero-art,.project,.tool{transform:none!important}}
 @media(max-width:760px){.hero-art{transform:none!important}.project:hover{transform:translateY(-4px)}.hero:before,.hero:after{opacity:.45}}
+
+/* ===== Breathing 3D glass-card experience ===== */
+:root{--card-glow:rgba(157,111,255,.22);--card-edge:rgba(190,166,255,.22)}
+@keyframes breatheFloat{0%,100%{translate:0 0;box-shadow:0 18px 48px rgba(0,0,0,.22),0 0 0 rgba(147,102,255,0)}50%{translate:0 -9px;box-shadow:0 28px 58px rgba(0,0,0,.27),0 0 34px var(--card-glow)}}
+.project,.tool,.data-card,.chart-card,.stat-strip{
+ position:relative;isolation:isolate;transform-style:preserve-3d;
+ border:1px solid var(--card-edge);
+ background-image:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
+ box-shadow:0 18px 48px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.project,.tool{animation:breatheFloat 7s ease-in-out infinite}
+.project:nth-child(2n),.tool:nth-child(2n){animation-delay:-2.8s}
+.project:nth-child(3n),.tool:nth-child(3n){animation-delay:-4.6s}
+.project:before,.tool:before,.data-card:before,.chart-card:before{
+ content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(160,117,255,.18),transparent 48%);
+ opacity:.7;transition:opacity .3s ease;
+}
+.project:hover,.tool:hover{z-index:4;animation-play-state:paused}
+.project-visual,.project-info,.tool-icon{transform:translateZ(18px);transform-style:preserve-3d}
+.project-shot{transform:translateZ(12px)}
+.hero-art{animation:breatheFloat 8s ease-in-out infinite}
+.hero-art .hero-profile-photo{backface-visibility:hidden}
+.stat-strip{border-radius:22px;padding:18px;animation:breatheFloat 9s ease-in-out infinite}
+.tool{border-radius:20px;backdrop-filter:blur(14px)}
+.project{border-radius:24px;backdrop-filter:blur(14px)}
+.hero{isolation:isolate}.hero-copy{transform:translateZ(30px)}
+.section.container{transform-style:preserve-3d}
+.section.container>.section-heading{transform:translateZ(18px)}
+@media(hover:none),(max-width:760px){.project,.tool,.hero-art,.stat-strip{animation:none;translate:none}.project:hover,.tool:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.project,.tool,.hero-art,.stat-strip{animation:none!important;translate:none!important}}
