@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11112B"/><stop offset=".55" stop-color="#20205A"/><stop offset="1" stop-color="#38206B"/></linearGradient>
+  <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D9FF72"/><stop offset="1" stop-color="#67E8C5"/></linearGradient>
+  <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF9B82"/><stop offset="1" stop-color="#FF6E9C"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#FFFFFF" opacity=".16"/></pattern>
+  <filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+<rect width="1200" height="360" rx="28" fill="url(#dots)"/>
+<circle cx="1010" cy="45" r="125" fill="#9C72FF" opacity=".28" filter="url(#glow)"/>
+<circle cx="1100" cy="300" r="120" fill="#67E8C5" opacity=".18" filter="url(#glow)"/>
+<path d="M0 295 C190 245 260 355 440 300 S720 250 850 310" fill="none" stroke="#D9FF72" stroke-width="2" opacity=".25"/>
+<g transform="translate(72 62)">
+  <rect x="0" y="0" width="8" height="222" rx="4" fill="url(#lime)"/>
+  <text x="34" y="38" fill="#D9FF72" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="4">DATA • ANALYTICS • INTELLIGENCE</text>
+  <text x="30" y="112" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="56" font-weight="800" letter-spacing="-1">SAURABH</text>
+  <text x="30" y="174" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="56" font-weight="800" letter-spacing="-1">RASTOGI<span fill="#D9FF72">.</span></text>
+  <text x="33" y="214" fill="#C9C7E8" font-family="Arial,sans-serif" font-size="20">Turning data into decisions.</text>
+  <g transform="translate(650 15)">
+    <rect x="0" y="0" width="360" height="230" rx="20" fill="#FFFFFF" opacity=".07" stroke="#FFFFFF" stroke-opacity=".18"/>
+    <text x="24" y="34" fill="#C9C7E8" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">INSIGHT / 001</text>
+    <path d="M28 176 L88 142 L143 158 L202 88 L254 108 L320 52" fill="none" stroke="url(#lime)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28 176 L88 142 L143 158 L202 88 L254 108 L320 52 L320 196 L28 196Z" fill="#67E8C5" opacity=".10"/>
+    <g fill="#D9FF72"><circle cx="88" cy="142" r="5"/><circle cx="202" cy="88" r="5"/><circle cx="320" cy="52" r="5"/></g>
+    <text x="28" y="218" fill="#C9C7E8" font-family="Arial,sans-serif" font-size="11">SQL  /  PYTHON  /  POWER BI  /  AI</text>
+  </g>
+</g>
+<g transform="translate(1070 32)"><circle cx="0" cy="0" r="8" fill="#FF8F7B"/><circle cx="25" cy="0" r="8" fill="#D9FF72"/><circle cx="50" cy="0" r="8" fill="#9C72FF"/></g>
+</svg>
