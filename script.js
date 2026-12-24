@@ -29,3 +29,26 @@ if (toggle && links) {
  document.querySelectorAll('.hero-art').forEach(el=>attach(el,4));
  document.querySelectorAll('.project').forEach(el=>attach(el,3));
 })();
+
+/* Mouse-follow highlight and smooth 3D card movement */
+(() => {
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const pointer=window.matchMedia('(pointer:fine)').matches;
+ if(reduce||!pointer)return;
+ const cards=document.querySelectorAll('.project,.tool,.data-card,.chart-card,.stat-strip,.hero-art');
+ cards.forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+   const r=card.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+   card.style.setProperty('--mx',(x*100)+'%');
+   card.style.setProperty('--my',(y*100)+'%');
+   const tilt=card.classList.contains('hero-art')?4:card.classList.contains('project')?5:3;
+   const rx=(.5-y)*tilt, ry=(x-.5)*tilt;
+   card.style.transform='perspective(1100px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-5px) translateZ(10px)';
+  });
+  card.addEventListener('pointerleave',()=>{
+   card.style.transform='';
+   card.style.removeProperty('--mx');card.style.removeProperty('--my');
+  });
+ });
+})();
