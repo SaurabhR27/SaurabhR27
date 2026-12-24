@@ -113,3 +113,27 @@ body:before{
 a:hover{ text-shadow:0 0 16px rgba(90,208,255,.28)}
 ::selection{background:rgba(95,191,255,.35);color:#fff}
 @media(prefers-reduced-motion:reduce){body:before{display:none}}
+
+
+/* Refine the oversized SR watermark in the contact section */
+.contact-decoration{
+  top:40%;
+  right:9%;
+  font-size:clamp(150px,24vw,300px);
+  letter-spacing:-18px;
+  line-height:.85;
+  opacity:.72;
+}
+.contact-decoration span{
+  color:rgba(69,214,255,.18);
+  text-shadow:0 0 34px rgba(69,214,255,.22),0 0 58px rgba(167,139,250,.2);
+}
+@media(max-width:760px){
+  .contact-decoration{
+    top:28%;
+    right:-8px;
+    font-size:clamp(130px,36vw,210px);
+    letter-spacing:-12px;
+    opacity:.48;
+  }
+}
