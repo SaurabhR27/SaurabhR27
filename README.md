@@ -7,7 +7,7 @@
 
 <a href="https://saurabhr27-askdata-ai-data-analyst-app-pwzt2t.streamlit.app/"><img src="https://img.shields.io/badge/ASKDATA_AI-LIVE_DEMO-67E8C5?style=for-the-badge&labelColor=17172F" /></a>
 <a href="https://customermind-ai-customer-intelligence-nbsfmmvd3snwbkw9nkfmok.streamlit.app/"><img src="https://img.shields.io/badge/CUSTOMERMIND_AI-LIVE_DEMO-FF8F7B?style=for-the-badge&labelColor=17172F" /></a>
-<a href="https://www.linkedin.com/in/saurabh-rastogi/"><img src="https://img.shields.io/badge/LINKEDIN-CONNECT-9C72FF?style=for-the-badge&labelColor=17172F" /></a>
+<a href="https://www.linkedin.com/in/saurabh-rastogi-75212418b/"><img src="https://img.shields.io/badge/LINKEDIN-CONNECT-9C72FF?style=for-the-badge&labelColor=17172F" /></a>
 
 </div>
 
@@ -121,7 +121,7 @@ Workforce analytics dashboard exploring HR trends and people metrics.
 
 If you're working on analytics, BI, or AI-powered products — let's connect and exchange ideas.
 
-<a href="https://www.linkedin.com/in/saurabh-rastogi/"><img src="https://img.shields.io/badge/LinkedIn-Connect-9C72FF?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
+<a href="https://www.linkedin.com/in/saurabh-rastogi-75212418b/"><img src="https://img.shields.io/badge/LinkedIn-Connect-9C72FF?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
 <a href="https://github.com/SaurabhR27"><img src="https://img.shields.io/badge/GitHub-Follow-67E8C5?style=for-the-badge&logo=github&logoColor=17172F" /></a>
 
 <br/><br/>
