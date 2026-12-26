@@ -447,3 +447,14 @@ main{
   height:auto;
   margin-top:0;
 }
+
+/* Keep hero call-to-action links above decorative layers and fully clickable */
+.hero-copy{position:relative;z-index:4}
+.hero-copy .hero-actions{position:relative;z-index:6;isolation:isolate}
+.hero-copy .hero-actions a.btn{
+ position:relative;z-index:7;display:inline-flex;align-items:center;
+ pointer-events:auto!important;cursor:pointer;touch-action:manipulation;
+ text-decoration:none;opacity:1;visibility:visible;
+}
+.hero-copy .hero-actions a.btn span{pointer-events:none}
+.data-atmosphere,.noise,.hero:before,.hero:after{pointer-events:none!important}
