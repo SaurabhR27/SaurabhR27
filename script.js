@@ -1,22 +1,24 @@
-/* Lightweight navigation: remove pointer-follow and repeated 3D handlers. */
+/* Mobile navigation: native checkbox control with auto-close on scroll. */
 (() => {
- const toggle=document.querySelector('.menu-toggle');
- const links=document.querySelector('.nav-links');
- if(!toggle||!links)return;
- const closeMenu=()=>{
-  links.classList.remove('open');
-  toggle.setAttribute('aria-expanded','false');
-  toggle.setAttribute('aria-label','Open navigation');
+ const check = document.getElementById('mobile-nav-check');
+ const links = document.querySelector('.nav-links');
+ if (!check || !links) return;
+
+ const closeMenu = () => {
+   if (check.checked) check.checked = false;
  };
- const openMenu=()=>{
-  links.classList.add('open');
-  toggle.setAttribute('aria-expanded','true');
-  toggle.setAttribute('aria-label','Close navigation');
- };
- toggle.addEventListener('click',()=>{
-  toggle.getAttribute('aria-expanded')==='true'?closeMenu():openMenu();
+
+ links.addEventListener('click', event => {
+   if (event.target.closest('a')) closeMenu();
  });
- links.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
- document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
- window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();},{passive:true});
+
+ window.addEventListener('scroll', closeMenu, { passive: true });
+ window.addEventListener('touchmove', closeMenu, { passive: true });
+ window.addEventListener('resize', () => {
+   if (window.innerWidth > 760) closeMenu();
+ }, { passive: true });
+
+ document.addEventListener('keydown', event => {
+   if (event.key === 'Escape') closeMenu();
+ });
 })();
