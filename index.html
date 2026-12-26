@@ -15,10 +15,10 @@
   <div class="noise"></div>
   <header class="nav-wrap">
     <nav class="nav container">
-      <a class="brand" href="#home"><span class="brand-mark">S<span>.</span></span><span>SAURABH RASTOGI<small>DATA · BUSINESS · AI</small></span></a>
+      <a class="brand" href="#home"><span>SAURABH RASTOGI<small>DATA · BUSINESS · AI</small></span></a>
       <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <div class="nav-links">
-        <a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#credentials">Credentials</a><a href="#work">Projects</a><a href="#contact" class="nav-cta">Let's talk <span>↗</span></a>
+        <a href="resume.html">Resume</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#credentials">Credentials</a><a href="#work">Projects</a><a href="#contact" class="nav-cta">Let's talk <span>↗</span></a>
       </div>
     </nav>
   </header>
@@ -30,16 +30,20 @@
         <p class="overline">HELLO, I'M SAURABH RASTOGI</p>
         <h1>Turning data<br>into <em>decisions.</em></h1>
         <p class="hero-text">I build analytical dashboards and practical AI-powered tools that transform raw information into clear business direction.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#work">Explore my work <span>↘</span></a><a class="btn btn-ghost" href="https://www.linkedin.com/in/saurabh-rastogi-75212418b/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#work">Explore my work <span>↘</span></a><a class="btn btn-ghost" href="resume.html">View Resume ↗</a></div>
         <div class="hero-meta"><span>BASED IN INDIA</span><i></i><span>DATA ANALYST · BUSINESS ANALYST</span></div>
       </div>
-      <div class="hero-art hero-photo-wrap" aria-label="SR monogram"><div class="hero-sr-mark"><span>SR</span><i>.</i><small>DATA · BUSINESS · AI</small></div>
-        <div class="orb orb-one"></div><div class="orb orb-two"></div>
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="data-card card-top"><span class="tiny-label">INSIGHT / 001</span><strong>DATA → VALUE</strong><small>Clarity from complexity</small></div>
-        <div class="chart-card"><div class="chart-head"><span>ANALYTICS PULSE</span><span class="live-dot">LIVE</span></div><div class="bars"><b style="--h:34%"></b><b style="--h:58%"></b><b style="--h:43%"></b><b style="--h:76%"></b><b style="--h:61%"></b><b style="--h:92%"></b><b style="--h:72%"></b><b style="--h:100%"></b></div><div class="chart-foot"><span>RAW DATA</span><span>SMARTER MOVES</span></div></div>
-        <div class="data-card card-bottom"><span class="tiny-label">CURRENT TOOLKIT</span><strong>SQL · PYTHON · BI</strong><small>Analytics with intent</small></div>
-        <div class="crosshair">+</div>
+      <div class="hero-art resume-showcase" aria-label="Resume preview">
+        <div class="resume-preview-card">
+          <div class="resume-preview-top"><span class="resume-file-icon">CV</span><span class="resume-status">LATEST RESUME</span></div>
+          <p class="resume-preview-kicker">SAURABH RASTOGI · DATA ANALYST</p>
+          <h2>Professional<br><em>Resume.</em></h2>
+          <p class="resume-preview-copy">Advanced SQL · Power BI · Python · Excel · Business Intelligence</p>
+          <div class="resume-preview-rule"></div>
+          <div class="resume-preview-stats"><div><strong>2</strong><small>AI ANALYTICS APPS</small></div><div><strong>6+</strong><small>FEATURED PROJECTS</small></div><div><strong>2026</strong><small>UPDATED</small></div></div>
+          <div class="resume-preview-actions"><a class="btn btn-primary" href="resume.html">View & Download CV <span>↗</span></a><button class="btn btn-ghost share-cv-btn" type="button" data-share-url="resume.html">Share CV ↗</button></div>
+          <p class="resume-preview-note">Open the full CV to print or save it as a PDF.</p>
+        </div>
       </div>
       <div class="hero-index">01 <span>—</span> PORTFOLIO</div>
     </section>
@@ -111,5 +115,6 @@
   </main>
   <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">S<span>.</span></span><span>SAURABH RASTOGI<small>DATA · BUSINESS · AI</small></span></a><span>DESIGNED WITH CURIOSITY. BUILT WITH DATA.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
   <script src="script.js"></script>
+  <script>document.querySelectorAll(".share-cv-btn").forEach(b=>b.addEventListener("click",async()=>{const url=new URL(b.dataset.shareUrl,location.href).href;try{if(navigator.share){await navigator.share({title:"Saurabh Rastogi — Resume",text:"View my Data Analyst resume.",url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);b.textContent="Link copied ✓";}else{window.prompt("Copy this resume link:",url);}}catch(e){if(e.name!=="AbortError")window.prompt("Copy this resume link:",url);}}));</script>
 </body>
 </html>
