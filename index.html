@@ -477,6 +477,47 @@
 }
 
 </style>
+
+<style id="mobile-performance-rebuild">
+.menu-toggle{display:none!important}
+@media(max-width:760px){
+ html{scroll-behavior:auto!important;scroll-padding-top:70px!important}
+ body{overflow-x:hidden!important;perspective:none!important}
+ .noise,.data-atmosphere,body:before,body:after,main:after{display:none!important;content:none!important}
+ .nav-wrap{position:sticky!important;top:0!important;z-index:1000!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0b1020!important}
+ .nav{height:64px!important;position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+ .brand{max-width:calc(100% - 58px)!important}
+ .menu-toggle{display:flex!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:11px!important;margin:0!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:11px!important;background:#151d32!important;color:#fff!important;cursor:pointer!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;position:relative!important;z-index:1002!important}
+ .menu-toggle span{display:block!important;width:19px!important;height:2px!important;border-radius:2px!important;background:#f3f0ff!important;transition:transform .18s ease,opacity .18s ease!important}
+ .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)!important}
+ .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0!important}
+ .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)!important}
+ .nav-links,.nav-links.open{display:none!important;position:absolute!important;top:64px!important;left:0!important;right:0!important;width:100%!important;max-height:calc(100vh - 76px)!important;overflow-y:auto!important;padding:10px 16px 16px!important;gap:0!important;flex-direction:column!important;align-items:stretch!important;background:#10182b!important;border:1px solid rgba(255,255,255,.12)!important;border-top:0!important;border-radius:0 0 14px 14px!important;box-shadow:0 16px 28px rgba(0,0,0,.28)!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:none!important}
+ .nav-links.open{display:flex!important}
+ .nav-links a{display:flex!important;align-items:center!important;width:100%!important;min-height:46px!important;padding:11px 4px!important;border-bottom:1px solid rgba(255,255,255,.08)!important;font-size:13px!important}
+ .nav-links .nav-cta{justify-content:center!important;margin-top:10px!important;border:0!important}
+ .hero,.analytics-hero{width:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:22px!important;padding:34px 0!important;overflow:visible!important}
+ .container{width:calc(100% - 32px)!important;max-width:600px!important}
+ .hero-copy,.analytics-intro{width:100%!important;max-width:none!important;min-width:0!important;text-align:left!important;transform:none!important}
+ .hero-copy h1,.analytics-intro h1{font-size:clamp(36px,9vw,48px)!important;line-height:1.08!important;letter-spacing:-.05em!important;max-width:100%!important;overflow-wrap:break-word!important}
+ .hero-text{font-size:13px!important;line-height:1.7!important}
+ .hero-art,.hero-art.resume-showcase,.analytics-hero .hero-art.resume-showcase{width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;transform:none!important;animation:none!important;overflow:visible!important}
+ .resume-preview-card{width:100%!important;max-width:100%!important;margin:0!important;transform:none!important;animation:none!important}
+ .section,.work-section,.contact-section{padding:54px 0!important}
+ .about-grid,.project-grid,.credential-grid,.databricks-badges{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .project-feature{grid-column:auto!important;display:block!important}
+ .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .project,.tool,.credential-card,.databricks-badge,.stat-strip,.chart-card,.data-card{animation:none!important;transform:none!important;translate:none!important;transition:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+ .project-visual,.project-feature .project-visual{height:auto!important;min-height:0!important;aspect-ratio:16/9!important}
+ .project-shot{object-fit:cover!important}
+ .reveal-on-scroll,.reveal-on-scroll.is-visible{opacity:1!important;transform:none!important;filter:none!important}
+ .hero:before,.hero:after,.about:after,.toolkit:after,.credentials:after,.contact-section:after{display:none!important}
+ .hero-copy *,.analytics-intro *{transform:none!important}
+}
+@media(max-width:390px){.container{width:calc(100% - 26px)!important}.tool-grid{grid-template-columns:minmax(0,1fr)!important}.resume-preview-actions,.contact-inner .hero-actions{grid-template-columns:minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
   <div class="noise"></div>
@@ -513,7 +554,7 @@
   <header class="nav-wrap">
     <nav class="nav container">
       <a class="brand" href="#home"><span>SAURABH RASTOGI<small>DATA · BUSINESS · AI</small></span></a>
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
       <div class="nav-links">
         <a href="resume.html">Resume</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#credentials">Credentials</a><a href="#work">Projects</a><a href="#contact" class="nav-cta">Let's talk <span>↗</span></a>
       </div>
