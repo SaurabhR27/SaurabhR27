@@ -518,6 +518,18 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 
+
+<style id="native-mobile-menu-fix">
+.mobile-nav-check{display:none!important}
+@media(max-width:760px){
+ .mobile-nav-check{display:block!important;position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+ label.menu-toggle{display:flex!important;cursor:pointer!important;user-select:none!important;-webkit-tap-highlight-color:transparent!important}
+ .mobile-nav-check:checked + label.menu-toggle span:first-child{transform:translateY(7px) rotate(45deg)!important}
+ .mobile-nav-check:checked + label.menu-toggle span:nth-child(2){opacity:0!important}
+ .mobile-nav-check:checked + label.menu-toggle span:last-child{transform:translateY(-7px) rotate(-45deg)!important}
+ .mobile-nav-check:checked ~ .nav-links{display:flex!important}
+}
+</style>
 </head>
 <body>
   <div class="noise"></div>
@@ -554,7 +566,7 @@
   <header class="nav-wrap">
     <nav class="nav container">
       <a class="brand" href="#home"><span>SAURABH RASTOGI<small>DATA · BUSINESS · AI</small></span></a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" onclick="var menu=this.nextElementSibling;var opening=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',opening?'true':'false');this.setAttribute('aria-label',opening?'Close navigation':'Open navigation');menu.classList.toggle('open',opening);"><span></span><span></span><span></span></button>
+      <input class="mobile-nav-check" type="checkbox" id="mobile-nav-check" aria-label="Toggle navigation"><label class="menu-toggle" for="mobile-nav-check" aria-label="Open or close navigation"><span></span><span></span><span></span></label>
       <div class="nav-links">
         <a href="resume.html">Resume</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#credentials">Credentials</a><a href="#work">Projects</a><a href="#contact" class="nav-cta">Let's talk <span>↗</span></a>
       </div>
