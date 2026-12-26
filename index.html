@@ -323,6 +323,128 @@
 .hero-copy a[href="resume.html"],
 .hero-copy .btn {display:none !important;visibility:hidden !important;pointer-events:none !important}
 
+
+/* Complete hero redesign: analyst introduction + illustrative BI dashboard */
+.analytics-hero{
+ min-height:0!important;display:grid!important;
+ grid-template-columns:minmax(0,.82fr) minmax(560px,1.18fr)!important;
+ align-items:center!important;gap:clamp(32px,5vw,76px)!important;
+ padding:68px 0 76px!important;overflow:visible!important;
+}
+.analytics-intro{position:relative;z-index:2;min-width:0;width:100%}
+.analytics-intro .eyebrow{margin-bottom:0}
+.analytics-intro .overline{margin:30px 0 15px}
+.analytics-intro h1{font-size:clamp(48px,5.3vw,76px)!important;line-height:1.04!important;letter-spacing:-.065em!important;margin:0;max-width:560px}
+.analytics-intro h1 em{color:var(--lime);font-style:normal}
+.analytics-intro .hero-text{max-width:450px;font-size:15px;line-height:1.85;margin:22px 0 25px}
+.analytics-skills{display:flex;flex-wrap:wrap;gap:8px}
+.analytics-skills span{padding:8px 11px;border:1px solid rgba(103,232,197,.22);border-radius:6px;background:rgba(103,232,197,.055);color:#bce9dc;font:9px var(--mono);letter-spacing:1px}
+.analytics-intro .hero-meta{margin-top:35px;flex-wrap:wrap;line-height:1.8}
+.analytics-board{
+ position:relative;z-index:2;width:100%;min-width:0;padding:22px;
+ border:1px solid rgba(190,195,255,.18);border-radius:22px;
+ background:linear-gradient(145deg,rgba(31,34,65,.92),rgba(16,31,48,.94) 62%,rgba(16,52,55,.88));
+ box-shadow:0 30px 85px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.1);
+ backdrop-filter:blur(18px);overflow:hidden;
+}
+.analytics-board:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background-image:linear-gradient(rgba(164,181,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(164,181,230,.07) 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(135deg,#000,transparent 82%)}
+.board-heading,.board-kpis,.board-grid,.board-footer{position:relative;z-index:1}
+.board-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.board-heading>div{display:flex;flex-direction:column;gap:5px}
+.board-kicker,.chart-panel-head small{font:8px var(--mono);letter-spacing:1.4px;color:#91a7c4}
+.board-heading strong{font-size:17px;letter-spacing:-.4px}
+.board-live{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid rgba(103,232,197,.18);border-radius:30px;color:#a6dacc;font:7px var(--mono);letter-spacing:1px;white-space:nowrap}
+.board-live i,.board-footer i{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+.board-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:10px}
+.board-kpi{min-width:0;padding:11px 13px;border:1px solid rgba(255,255,255,.09);border-radius:10px;background:rgba(255,255,255,.045);display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:9px}
+.board-kpi small{grid-column:1/-1;color:#8f9db9;font:7px var(--mono);letter-spacing:1px}
+.board-kpi strong{font-size:21px;line-height:1.2;color:var(--lime)}
+.board-kpi span{font-size:8px;color:#aebbd0;justify-self:end;white-space:nowrap}
+.board-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:10px}
+.chart-panel{min-width:0;padding:13px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(10,17,34,.43)}
+.chart-panel-head{display:flex;align-items:start;justify-content:space-between;gap:6px;margin-bottom:12px}
+.chart-panel-head>div{display:grid;gap:5px;min-width:0}
+.chart-panel-head strong{font-size:11px;line-height:1.35;color:#eef1ff}
+.chart-chip{padding:4px 6px;border-radius:4px;background:rgba(167,139,250,.13);color:#c5b5ff;font:7px var(--mono);letter-spacing:.8px}
+.line-chart-wrap{height:112px;display:flex;gap:8px;align-items:stretch}
+.line-y-labels{display:flex;flex-direction:column;justify-content:space-between;padding:2px 0 5px;color:#74839f;font:7px var(--mono)}
+.trend-svg{width:100%;height:100%;overflow:visible;background:repeating-linear-gradient(to bottom,transparent 0 26px,rgba(255,255,255,.07) 27px 28px)}
+.trend-line{stroke-dasharray:650;stroke-dashoffset:650;animation:drawTrend 2s .2s ease forwards}
+.trend-area{opacity:0;animation:fadeArea 1.2s .8s ease forwards}
+.trend-points circle{filter:drop-shadow(0 0 5px #d9ff72)}
+.chart-axis{display:flex;justify-content:space-between;margin:7px 0 0 22px;color:#73819d;font:6px var(--mono);letter-spacing:.5px}
+.donut-content{display:flex;align-items:center;justify-content:center;gap:12px;min-height:133px}
+.donut-graphic{width:105px;height:105px;flex:0 0 105px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#67e8c5 0 42%,#a78bfa 42% 73%,#d9ff72 73% 88%,#ff8f7b 88% 100%);position:relative;box-shadow:0 0 28px rgba(103,232,197,.1)}
+.donut-graphic:before{content:"";position:absolute;inset:13px;border-radius:50%;background:#172239;border:1px solid rgba(255,255,255,.1)}
+.donut-graphic>div{z-index:1;text-align:center;display:grid;gap:3px}
+.donut-graphic strong{font-size:11px;color:#f4f4ff}
+.donut-graphic small{font:6px var(--mono);color:#93a3bf;letter-spacing:.8px}
+.donut-legend{display:grid;gap:9px}
+.donut-legend span{display:flex;align-items:center;gap:6px;color:#aebbd0;font-size:8px;white-space:nowrap}
+.donut-legend i{width:6px;height:6px;border-radius:2px}
+.legend-a{background:#67e8c5}.legend-b{background:#a78bfa}.legend-c{background:#d9ff72}
+.gauge-wrap{height:100px;position:relative;display:flex;justify-content:center;overflow:hidden}
+.gauge-arc{position:absolute;top:7px;width:160px;height:160px;border-radius:50%;background:conic-gradient(from 270deg,#67e8c5 0deg,#d9ff72 118deg,#a78bfa 180deg,rgba(255,255,255,.08) 180deg 360deg);mask:radial-gradient(circle,transparent 0 62%,#000 63% 75%,transparent 76%);transform:rotate(0deg)}
+.gauge-cover{position:absolute;inset:0}
+.gauge-value{position:absolute;top:55px;text-align:center;display:grid;gap:3px}
+.gauge-value strong{font-size:18px;color:#f3f0ff}
+.gauge-value small{font:6px var(--mono);color:#8fa0ba;letter-spacing:1px}
+.gauge-scale{display:flex;justify-content:space-between;color:#7585a0;font:6px var(--mono);letter-spacing:.5px}
+.mini-compare{height:127px;display:flex;align-items:end;justify-content:space-around;gap:9px;padding:5px 6px 0;border-bottom:1px solid rgba(255,255,255,.13);background:repeating-linear-gradient(to bottom,transparent 0 30px,rgba(255,255,255,.055) 31px 32px)}
+.mini-compare>div{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;min-width:0}
+.mini-compare span{order:2;color:#8090aa;font:7px var(--mono);padding-bottom:5px}
+.mini-compare i{display:block;width:min(100%,22px);height:var(--v);border-radius:4px 4px 0 0;background:linear-gradient(180deg,#d9ff72,#67e8c5);box-shadow:0 0 14px rgba(103,232,197,.13);transform-origin:bottom;animation:barLift 1.1s ease both}
+.mini-compare>div:nth-child(even) i{background:linear-gradient(180deg,#c5adff,#8372df)}
+.board-footer{display:flex;justify-content:space-between;gap:10px;margin-top:14px;color:#7f91ab;font:7px var(--mono);letter-spacing:1px}
+.board-footer span:first-child{display:flex;align-items:center;gap:7px}
+@keyframes drawTrend{to{stroke-dashoffset:0}}
+@keyframes fadeArea{to{opacity:1}}
+@keyframes barLift{from{transform:scaleY(.05);opacity:.3}to{transform:scaleY(1);opacity:1}}
+@media(max-width:1050px){
+ .analytics-hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;gap:28px!important}
+ .analytics-intro h1{font-size:clamp(44px,5.5vw,62px)!important}
+ .analytics-board{padding:17px}
+ .board-kpi{padding:9px}
+ .board-kpi span{font-size:7px}
+ .donut-content{gap:8px}
+ .donut-graphic{width:88px;height:88px;flex-basis:88px}
+ .donut-legend{gap:7px}
+}
+@media(max-width:760px){
+ .analytics-hero{grid-template-columns:minmax(0,1fr)!important;gap:28px!important;padding:46px 0 55px!important}
+ .analytics-intro{text-align:center}
+ .analytics-intro .eyebrow{justify-content:center}
+ .analytics-intro h1{font-size:clamp(46px,9vw,68px)!important;margin-inline:auto}
+ .analytics-intro .hero-text{margin:19px auto 22px}
+ .analytics-skills{justify-content:center}
+ .analytics-intro .hero-meta{justify-content:center;margin-top:25px}
+ .analytics-board{width:100%;max-width:650px;margin:auto}
+}
+@media(max-width:520px){
+ .analytics-hero{padding:34px 0 42px!important;gap:23px!important}
+ .analytics-intro .eyebrow{font-size:8px;letter-spacing:.7px;padding:9px 11px}
+ .analytics-intro .overline{margin:22px 0 12px;font-size:9px}
+ .analytics-intro h1{font-size:clamp(41px,11vw,56px)!important;letter-spacing:-.06em!important}
+ .analytics-intro .hero-text{font-size:13px;line-height:1.75}
+ .analytics-board{padding:13px;border-radius:17px}
+ .board-heading strong{font-size:15px}
+ .board-live{font-size:6px;padding:6px 7px}
+ .board-kpis{gap:6px}
+ .board-kpi{padding:8px 7px;column-gap:5px}
+ .board-kpi strong{font-size:17px}
+ .board-kpi span{font-size:6px}
+ .board-kpi small{font-size:6px}
+ .board-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .trend-panel{grid-column:1}
+ .line-chart-wrap{height:105px}
+ .donut-content{min-height:112px}
+ .donut-graphic{width:94px;height:94px;flex-basis:94px}
+ .gauge-wrap{height:94px}
+ .mini-compare{height:105px}
+ .board-footer{font-size:6px;letter-spacing:.5px}
+}
+@media(prefers-reduced-motion:reduce){.trend-line,.trend-area,.mini-compare i{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}
+
 </style>
 </head>
 <body>
@@ -368,30 +490,65 @@
   </header>
 
   <main>
-    <section class="hero container" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> OPEN TO DATA & ANALYTICS OPPORTUNITIES</div>
-        <p class="overline">HELLO, I'M SAURABH RASTOGI</p>
-        <h1>Turning data<br>into <em>decisions.</em></h1>
-        <p class="hero-text">I build analytical dashboards and practical AI-powered tools that transform raw information into clear business direction.</p>
-        <p class="hero-note">Explore my analytics projects and professional background below.</p>
-        <div class="hero-meta"><span>BASED IN INDIA</span><i></i><span>DATA ANALYST · BUSINESS ANALYST</span></div>
-      </div>
-      <div class="hero-art resume-showcase" aria-label="Resume preview">
-        <div class="resume-preview-card">
-          <div class="cv-orbit cv-orbit-one"></div><div class="cv-orbit cv-orbit-two"></div>
-          <div class="resume-preview-top"><span class="resume-file-icon">SR</span><span class="resume-status"><i></i> AVAILABLE FOR OPPORTUNITIES</span></div>
-          <p class="resume-preview-kicker">SAURABH RASTOGI <span> / </span> DATA & BUSINESS ANALYTICS</p>
-          <div class="cv-visual" aria-hidden="true"><div class="cv-visual-grid"></div><div class="cv-chart-label">INSIGHT IN MOTION <span>↗</span></div><div class="cv-bars"><i style="--bar:38%"></i><i style="--bar:57%"></i><i style="--bar:46%"></i><i style="--bar:76%"></i><i style="--bar:63%"></i><i style="--bar:94%"></i><i style="--bar:82%"></i></div><div class="cv-chart-base"></div><span class="cv-float cv-float-a">SQL</span><span class="cv-float cv-float-b">POWER BI</span><span class="cv-float cv-float-c">PYTHON</span></div>
-          <h2>Make sense<br>of <em>what matters.</em></h2>
-          <p class="resume-preview-copy">I turn complex data into clear insights, thoughtful visual stories and practical decisions.</p>
-          <div class="resume-preview-stats"><div><strong>02</strong><small>AI ANALYTICS APPS</small></div><div><strong>06+</strong><small>FEATURED PROJECTS</small></div><div><strong>2026</strong><small>PROFILE UPDATED</small></div></div>
-          <div class="resume-preview-actions"><a class="btn btn-primary" href="resume.html">Explore My Resume <span>↗</span></a><button class="btn btn-ghost share-cv-btn" type="button" data-share-url="resume.html">Share Profile ↗</button></div>
-          <p class="resume-preview-note">A closer look at my skills, experience and analytics projects.</p>
+    <section class="hero container analytics-hero" id="home">
+  <div class="hero-copy analytics-intro">
+    <div class="eyebrow"><span class="pulse"></span> DATA · INSIGHTS · DECISIONS</div>
+    <p class="overline">HELLO, I'M SAURABH RASTOGI</p>
+    <h1>Data tells<br><em>better stories.</em></h1>
+    <p class="hero-text">I turn raw information into clear insights through analytics, interactive dashboards and practical AI-powered tools.</p>
+    <div class="analytics-skills">
+      <span>SQL</span><span>PYTHON</span><span>POWER BI</span><span>EXCEL</span>
+    </div>
+    <div class="hero-meta"><span>BASED IN INDIA</span><i></i><span>DATA ANALYST · BUSINESS ANALYST</span></div>
+  </div>
+
+  <div class="analytics-board" aria-label="Decorative sample analytics dashboard">
+    <div class="board-heading">
+      <div><span class="board-kicker">ANALYTICS OVERVIEW</span><strong>Insights at a glance</strong></div>
+      <span class="board-live"><i></i> VISUAL DEMO</span>
+    </div>
+    <div class="board-kpis">
+      <div class="board-kpi"><small>QUERY</small><strong>SQL</strong><span>Explore data</span></div>
+      <div class="board-kpi"><small>ANALYZE</small><strong>PY</strong><span>Find patterns</span></div>
+      <div class="board-kpi"><small>VISUALIZE</small><strong>BI</strong><span>Tell the story</span></div>
+    </div>
+
+    <div class="board-grid">
+      <article class="chart-panel trend-panel">
+        <div class="chart-panel-head"><div><small>01 / TREND ANALYSIS</small><strong>Performance over time</strong></div><span class="chart-chip">LINE</span></div>
+        <div class="line-chart-wrap">
+          <div class="line-y-labels"><span>100</span><span>75</span><span>50</span><span>25</span></div>
+          <svg class="trend-svg" viewBox="0 0 420 150" role="img" aria-label="Illustrative rising line chart">
+            <defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67e8c5" stop-opacity=".27"/><stop offset="1" stop-color="#67e8c5" stop-opacity="0"/></linearGradient><linearGradient id="trendStroke" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#67e8c5"/><stop offset="1" stop-color="#d9ff72"/></linearGradient></defs>
+            <path class="trend-area" d="M8 118 C38 108 45 95 72 101 S113 73 142 84 S184 58 211 68 S253 44 281 57 S322 28 350 39 S389 17 412 14 L412 145 L8 145Z" fill="url(#trendFill)"/>
+            <path class="trend-line" d="M8 118 C38 108 45 95 72 101 S113 73 142 84 S184 58 211 68 S253 44 281 57 S322 28 350 39 S389 17 412 14" fill="none" stroke="url(#trendStroke)" stroke-width="3.5" stroke-linecap="round"/>
+            <g class="trend-points" fill="#d9ff72"><circle cx="72" cy="101" r="3.5"/><circle cx="142" cy="84" r="3.5"/><circle cx="211" cy="68" r="3.5"/><circle cx="281" cy="57" r="3.5"/><circle cx="350" cy="39" r="3.5"/><circle cx="412" cy="14" r="4.5"/></g>
+          </svg>
         </div>
-      </div>
-      <div class="hero-index">01 <span>—</span> PORTFOLIO</div>
-    </section>
+        <div class="chart-axis"><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span></div>
+      </article>
+
+      <article class="chart-panel donut-panel">
+        <div class="chart-panel-head"><div><small>02 / COMPOSITION</small><strong>Category mix</strong></div><span class="chart-chip">DONUT</span></div>
+        <div class="donut-content"><div class="donut-graphic"><div><strong>DATA</strong><small>SEGMENTS</small></div></div><div class="donut-legend"><span><i class="legend-a"></i>Group A</span><span><i class="legend-b"></i>Group B</span><span><i class="legend-c"></i>Group C</span></div></div>
+      </article>
+
+      <article class="chart-panel gauge-panel">
+        <div class="chart-panel-head"><div><small>03 / INDICATOR</small><strong>Performance gauge</strong></div><span class="chart-chip">GAUGE</span></div>
+        <div class="gauge-wrap"><div class="gauge-arc"><div class="gauge-cover"></div></div><div class="gauge-value"><strong>KPIs</strong><small>TRACK & MEASURE</small></div></div>
+        <div class="gauge-scale"><span>LOW</span><span>ON TRACK</span><span>HIGH</span></div>
+      </article>
+
+      <article class="chart-panel bars-panel">
+        <div class="chart-panel-head"><div><small>04 / COMPARISON</small><strong>Category comparison</strong></div><span class="chart-chip">BARS</span></div>
+        <div class="mini-compare">
+          <div><span>A</span><i style="--v:84%"></i></div><div><span>B</span><i style="--v:62%"></i></div><div><span>C</span><i style="--v:94%"></i></div><div><span>D</span><i style="--v:48%"></i></div><div><span>E</span><i style="--v:73%"></i></div>
+        </div>
+      </article>
+    </div>
+    <div class="board-footer"><span><i></i> SAMPLE VISUALIZATIONS</span><span>TURNING DATA INTO CLARITY ↗</span></div>
+  </div>
+</section>
 
     <section class="ticker"><div class="ticker-track"><span>SQL</span><b>✳</b><span>PYTHON</span><b>✳</b><span>POWER BI</span><b>✳</b><span>EXCEL</span><b>✳</b><span>AI ANALYTICS</span><b>✳</b><span>SQL</span><b>✳</b><span>PYTHON</span><b>✳</b><span>POWER BI</span><b>✳</b><span>EXCEL</span><b>✳</b><span>AI ANALYTICS</span><b>✳</b></div></section>
 
