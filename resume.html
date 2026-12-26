@@ -112,6 +112,44 @@ body{background:radial-gradient(ellipse at 15% 5%,#263b68 0,transparent 38%),lin
  .resume-paper h2{color:#1c477c!important}
 }
 
+
+/* Two-page A4 pagination: deliberate split, compact readable type and balanced spacing */
+@page{size:A4;margin:8mm 10mm}
+@media print{
+ html,body{margin:0!important;padding:0!important;width:100%!important;background:#fff!important}
+ body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ .resume-page{margin:0!important;padding:0!important;width:100%!important;min-height:0!important}
+ .resume-paper{
+  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;
+  font-family:Manrope,Arial,sans-serif!important;
+ }
+ .cv-print-page{
+  box-sizing:border-box!important;width:100%!important;height:281mm!important;min-height:281mm!important;
+  max-height:281mm!important;overflow:hidden!important;position:relative!important;
+  display:flex!important;flex-direction:column!important;
+ }
+ .cv-print-page-one{break-after:page!important;page-break-after:always!important}
+ .cv-print-page-two{break-before:page!important;page-break-before:always!important}
+ .resume-paper h1{text-align:center!important;font-size:23pt!important;letter-spacing:1px!important;line-height:1.04!important;margin:1mm 0 2mm!important}
+ .resume-role{display:block!important;width:max-content!important;max-width:100%!important;margin:0 auto 2.5mm!important;padding:4px 11px!important;font-size:7.8pt!important}
+ .resume-contact{text-align:center!important;font-size:7pt!important;line-height:1.4!important;padding:2mm 0!important;margin:0 0 1mm!important}
+ .resume-paper h2{font-size:9.3pt!important;line-height:1.12!important;letter-spacing:1.1px!important;margin:3.1mm 0 1.5mm!important;padding-bottom:1.2mm!important;break-after:avoid-page!important}
+ .resume-paper h2:before{font-size:7.5pt!important;padding:2px 5px!important}
+ .resume-paper p,.resume-paper li{font-size:7.35pt!important;line-height:1.25!important;margin:1mm 0!important}
+ .resume-paper ul{margin:1mm 0 1.2mm 3.5mm!important;padding-left:3mm!important}
+ .resume-paper li{margin:.45mm 0!important;padding-left:0!important}
+ .resume-skill{padding:1.4mm 2mm!important;margin:.9mm 0!important;border-left-width:2px!important}
+ .resume-entry{margin:1.4mm 0 1.8mm!important;padding:0!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .resume-entry-head{gap:2mm!important;align-items:baseline!important;flex-wrap:nowrap!important}
+ .resume-entry-head strong{font-size:7.5pt!important;line-height:1.2!important}
+ .resume-date{font-size:6.4pt!important;padding:1px 4px!important;white-space:nowrap!important}
+ .resume-paper a{color:#2459a6!important;text-decoration:none!important;overflow-wrap:anywhere}
+ .resume-paper:before{height:2px!important}
+ .cv-print-page-two>h2:first-child{margin-top:2mm!important}
+ .cv-print-page-two>ul:last-child{margin-bottom:0!important}
+}
+
 </style>
 </head>
 <body>
@@ -129,6 +167,7 @@ body{background:radial-gradient(ellipse at 15% 5%,#263b68 0,transparent 38%),lin
 </section>
 <div class="resume-toolbar"><div><div class="section-kicker">THE PROFESSIONAL PROFILE</div><p style="margin:5px 0 0;color:#d0d8e8">Explore my experience, skills, education and selected analytics projects.</p></div><div class="actions"><button class="btn btn-primary" id="downloadBtn" type="button">Download / Save PDF ↓</button><button class="btn btn-ghost" id="shareBtn" type="button">Share Resume ↗</button></div></div>
 <article class="resume-paper" id="resume-content">
+<div class="cv-print-page cv-print-page-one">
 <h1>SAURABH RASTOGI</h1><div class="resume-role">DATA ANALYST | ADVANCED SQL & POWER BI</div>
 <div class="resume-contact">+91-9536348629 · <a href="mailto:er.saurabhrastogi@gmail.com">er.saurabhrastogi@gmail.com</a><br>Portfolio: <a href="https://saurabhr27.github.io/SaurabhR27/">saurabhr27.github.io/SaurabhR27/</a> · LinkedIn: <a href="https://www.linkedin.com/in/saurabh-rastogi/">linkedin.com/in/saurabh-rastogi</a> · GitHub: <a href="https://github.com/SaurabhR27">github.com/SaurabhR27</a></div>
 <h2>Professional Summary</h2>
@@ -143,6 +182,9 @@ body{background:radial-gradient(ellipse at 15% 5%,#263b68 0,transparent 38%),lin
 <div class="resume-entry"><div class="resume-entry-head"><strong>B.Tech, Computer Science and Engineering · Uttarakhand Technical University, Dehradun</strong><span class="resume-date">2019–2023</span></div><p>CGPA 7.4/10 (74%).</p></div>
 <div class="resume-entry"><div class="resume-entry-head"><strong>Diploma, Computer Science Engineering · GRD Institute of Management and Technology</strong><span class="resume-date">2016–2019</span></div><p>62.5%.</p></div>
 <p><strong>Coursework:</strong> Database Management Systems, Data Structures & Algorithms, Statistical Methods, Computer Networks.</p>
+</div>
+<div class="cv-print-page cv-print-page-two">
+
 <h2>Professional Experience</h2>
 <div class="resume-entry"><div class="resume-entry-head"><strong>Independent Data Analytics Upskilling & Applied Projects — Data Analytics Trainee & Independent Learner</strong><span class="resume-date">Jan 2023–Present</span></div><ul><li>Built interactive dashboards and exploratory models using SQL, Python, and Power BI to transform raw transactional datasets into actionable business metrics.</li><li>Focused on quantitative aptitude, logical reasoning, and data interpretation foundations through structured competitive exam preparation (SSC CGL & Banking).</li><li>Completed industry-standard virtual simulations with Tata and Deloitte via Forage, executing data cleaning, risk analysis, and executive visualization.</li></ul></div>
 <div class="resume-entry"><div class="resume-entry-head"><strong>User Experience Designer Intern — I-Studio</strong><span class="resume-date">Jul 2024–Aug 2024</span></div><ul><li>Designed user-centric digital interfaces and structured wireframes focused on workflow simplicity and operational efficiency.</li><li>Applied layout and design principles to build cleaner, intuitive business reporting templates and interactive dashboards.</li></ul></div>
@@ -153,6 +195,7 @@ body{background:radial-gradient(ellipse at 15% 5%,#263b68 0,transparent 38%),lin
 <div class="resume-entry"><div class="resume-entry-head"><strong>Sales Performance Dashboard</strong><span class="resume-date">Nov 2025–Dec 2025</span></div><p><strong>SQL, Power BI, DAX</strong> · <a href="https://github.com/SaurabhR27/Walmart-Sales-Analytics-Dashboard">GitHub</a></p><ul><li>Developed a dynamic Power BI dashboard using advanced DAX metrics and slicers to track sales across 20+ retail locations.</li><li>Surfaced 42% YoY growth and a 30% performance disparity across locations to support resource allocation.</li><li>Automated reporting workflows, reducing manual effort by 40%.</li></ul></div>
 <h2>Certifications & Industry Training</h2>
 <ul><li><strong>Databricks Data Fundamentals</strong> — Databricks Academy, 2026 · <a href="https://credentials.databricks.com/f8e0d044-598d-4d5e-817d-8dd060a3492f">Verify</a></li><li><strong>Databricks AI Agentic Fundamentals</strong> — Databricks Academy, 2026 · <a href="https://credentials.databricks.com/49fa3526-69bc-4a46-b4bd-c61e99735395">Verify</a></li><li><strong>McKinsey Forward Program</strong> — McKinsey.org, 2026.</li><li><strong>Google Data Analytics Professional Certificate</strong> — Coursera, 2026.</li><li><strong>Tata GenAI Powered Data Analytics</strong> — Forage, Mar 2026.</li></ul>
+</div>
 </article>
 <p class="resume-foot">Use “Download / Save PDF” to print or save this resume as a PDF. Share opens your device’s share menu or copies the page link.</p>
 </main>
