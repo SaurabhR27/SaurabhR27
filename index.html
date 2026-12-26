@@ -316,6 +316,13 @@
 
 .hero-note{margin:24px 0 0;color:var(--muted,#aab4c8);font-size:12px;letter-spacing:.04em;line-height:1.7}
 @media(max-width:850px){.hero-note{text-align:center;margin-top:18px}}
+
+/* Explicitly suppress the retired left-side hero CTA row */
+.hero-copy .hero-actions,
+.hero-copy a[href="#work"],
+.hero-copy a[href="resume.html"],
+.hero-copy .btn {display:none !important;visibility:hidden !important;pointer-events:none !important}
+
 </style>
 </head>
 <body>
