@@ -208,6 +208,70 @@
  .hero-meta{font-size:7px !important}
 }
 
+
+/* Polished responsive hero: balanced typography, visible card, reliable tap targets */
+.hero{
+  min-height:0 !important;
+  padding:clamp(34px,5vw,58px) 0 clamp(38px,5vw,58px) !important;
+  gap:clamp(26px,4vw,54px) !important;
+  overflow:visible !important;
+}
+.hero-copy{position:relative;z-index:3;width:100%;min-width:0}
+.hero-copy .eyebrow{margin-bottom:0}
+.hero-copy h1{
+  font-size:clamp(46px,5.7vw,72px) !important;
+  line-height:1.04 !important;
+  letter-spacing:-.065em !important;
+  max-width:680px;
+  text-wrap:balance;
+}
+.hero-copy .overline{margin:22px 0 13px}
+.hero-text{font-size:clamp(13px,1.2vw,15px) !important;line-height:1.8 !important;max-width:500px;margin:20px 0 24px}
+.hero-actions{position:relative;z-index:5;display:flex;gap:12px;flex-wrap:wrap}
+.hero-actions .btn{
+  position:relative;z-index:6;pointer-events:auto;min-height:48px;
+  padding:13px 18px !important;border-radius:9px;font-size:12px !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.16);
+}
+.hero-actions .btn-primary{box-shadow:0 8px 26px rgba(217,255,114,.13)}
+.hero-actions .btn-ghost{background:rgba(255,255,255,.045)}
+.hero-meta{margin-top:26px !important;line-height:1.8}
+.hero-art.resume-showcase{position:relative;z-index:1}
+@media(max-width:850px){
+ .hero{
+   grid-template-columns:minmax(0,1fr) !important;
+   justify-items:center;
+   gap:28px !important;
+   padding:36px 0 42px !important;
+   text-align:center;
+ }
+ .hero-copy{max-width:680px;margin:0 auto}
+ .hero-copy .eyebrow{justify-content:center}
+ .hero-copy .overline{margin-top:20px}
+ .hero-copy h1{font-size:clamp(42px,7.2vw,62px) !important;margin-inline:auto}
+ .hero-text{max-width:610px;margin:18px auto 22px}
+ .hero-actions{justify-content:center}
+ .hero-meta{justify-content:center}
+ .hero-art.resume-showcase{width:100% !important;max-width:500px;margin:0 auto !important}
+ .resume-preview-card{margin-inline:auto}
+}
+@media(max-width:600px){
+ .container,.hero{width:calc(100% - 36px) !important}
+ .hero{gap:22px !important;padding:30px 0 34px !important}
+ .hero-copy .eyebrow{font-size:8px;letter-spacing:.7px;padding:9px 12px}
+ .hero-copy .overline{font-size:9px;letter-spacing:1px}
+ .hero-copy h1{font-size:clamp(38px,10.2vw,50px) !important;line-height:1.06 !important;letter-spacing:-.06em !important}
+ .hero-text{font-size:13px !important;line-height:1.75 !important}
+ .hero-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:390px;margin:0 auto}
+ .hero-actions .btn{min-width:0;justify-content:center;padding:12px 8px !important;font-size:10px !important;gap:7px}
+ .hero-meta{font-size:8px !important;gap:8px !important}
+ .hero-art.resume-showcase{padding:0 !important}
+}
+@media(max-width:360px){
+ .hero-actions{grid-template-columns:1fr}
+ .hero-copy h1{font-size:37px !important}
+}
+
 </style>
 </head>
 <body>
@@ -315,6 +379,23 @@
   </main>
   <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">S<span>.</span></span><span>SAURABH RASTOGI<small>DATA · BUSINESS · AI</small></span></a><span>DESIGNED WITH CURIOSITY. BUILT WITH DATA.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
   <script src="script.js"></script>
+
+<script>
+/* Explicit hero actions: smooth-scroll to projects and navigate to the resume page */
+(() => {
+ const workButton=document.querySelector('.hero-copy .hero-actions a[href="#work"]');
+ const resumeButton=document.querySelector('.hero-copy .hero-actions a[href="resume.html"]');
+ if(workButton) workButton.addEventListener('click',event=>{
+   const target=document.getElementById('work');
+   if(target){event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#work');}
+ });
+ if(resumeButton) resumeButton.addEventListener('click',event=>{
+   event.preventDefault();
+   window.location.assign(new URL('resume.html',window.location.href).href);
+ });
+})();
+</script>
+
   <script>document.querySelectorAll(".share-cv-btn").forEach(b=>b.addEventListener("click",async()=>{const url=new URL(b.dataset.shareUrl,location.href).href;try{if(navigator.share){await navigator.share({title:"Saurabh Rastogi — Resume",text:"View my Data Analyst resume.",url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);b.textContent="Link copied ✓";}else{window.prompt("Copy this resume link:",url);}}catch(e){if(e.name!=="AbortError")window.prompt("Copy this resume link:",url);}}));</script>
 </body>
 </html>
