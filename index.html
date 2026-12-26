@@ -554,7 +554,7 @@
   <header class="nav-wrap">
     <nav class="nav container">
       <a class="brand" href="#home"><span>SAURABH RASTOGI<small>DATA · BUSINESS · AI</small></span></a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" onclick="var menu=this.nextElementSibling;var opening=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',opening?'true':'false');this.setAttribute('aria-label',opening?'Close navigation':'Open navigation');menu.classList.toggle('open',opening);"><span></span><span></span><span></span></button>
       <div class="nav-links">
         <a href="resume.html">Resume</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#credentials">Credentials</a><a href="#work">Projects</a><a href="#contact" class="nav-cta">Let's talk <span>↗</span></a>
       </div>
