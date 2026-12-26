@@ -45,13 +45,37 @@ body{background:radial-gradient(ellipse at 15% 5%,#263b68 0,transparent 38%),lin
 .nav .brand,.nav-links a{color:#f6f8fc!important}
 @media(max-width:650px){.resume-page{padding:28px 12px 55px}.resume-paper{padding:30px 22px;border-radius:12px}.resume-toolbar{align-items:flex-start}.resume-toolbar .actions{width:100%}.resume-toolbar .btn{flex:1;padding:12px 10px;font-size:12px}.resume-entry-head{display:block}.resume-date{display:inline-block;margin-top:5px}.resume-paper p,.resume-paper li{font-size:12px}}
 @media print{body{background:#fff!important;color:#17243b!important}.noise,.nav-wrap,.resume-toolbar,.resume-foot,.footer{display:none!important}.resume-page{padding:0;min-height:0}.resume-paper{max-width:none;border:0;border-radius:0;box-shadow:none;padding:10mm 12mm;background:#fff}.resume-paper:before{height:4px}.resume-paper h1{font-size:25pt}.resume-paper h2{margin:16px 0 8px}.resume-paper p,.resume-paper li{font-size:9.5pt;line-height:1.45}.resume-entry{break-inside:avoid}.resume-date{background:#eaf0fc;color:#3159a8;-webkit-print-color-adjust:exact;print-color-adjust:exact}.resume-role,.resume-skill,.resume-paper h2:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.intro-hero{max-width:1000px;margin:0 auto 30px;padding:clamp(28px,5vw,52px);border:1px solid #ffffff22;border-radius:20px;background:linear-gradient(120deg,#1c2e4bdf,#17243be8 62%,#23465a);box-shadow:0 22px 65px #050a1660;display:grid;grid-template-columns:1.5fr .7fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.intro-hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #7ce0dc25;border-radius:50%;right:-95px;top:-135px;box-shadow:0 0 0 25px #7ce0dc08,0 0 0 55px #7ce0dc06}
+.intro-eyebrow{font:11px 'DM Mono',monospace;letter-spacing:3px;color:#7ce0dc;margin-bottom:16px}
+.intro-copy h2{font-size:clamp(32px,5vw,54px);line-height:1.06;letter-spacing:-2px;color:#fff;margin:0 0 16px;font-weight:800}
+.intro-copy h2 span{color:#7ce0dc}
+.intro-copy p{max-width:650px;color:#d5deec;font-size:15px;line-height:1.85;margin:0 0 22px}
+.intro-tags{display:flex;gap:8px;flex-wrap:wrap}
+.intro-tags span{font-size:11px;color:#e7f7f6;border:1px solid #75d7d044;background:#75d7d012;border-radius:30px;padding:8px 11px}
+.intro-side{display:grid;gap:10px;position:relative;z-index:1}
+.intro-stat{display:flex;align-items:center;gap:14px;padding:12px 15px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff09}
+.intro-stat strong{font:24px 'DM Mono',monospace;color:#7ce0dc}
+.intro-stat span{font-size:10px;line-height:1.45;letter-spacing:1.5px;color:#e4ebf6;font-weight:800}
+@media(max-width:650px){.intro-hero{grid-template-columns:1fr;gap:22px}.intro-side{grid-template-columns:repeat(3,1fr)}.intro-stat{display:block;padding:10px}.intro-stat strong{display:block;margin-bottom:5px}.intro-stat span{font-size:8px}}
+@media print{.intro-hero{display:none!important}}
 </style>
 </head>
 <body>
 <div class="noise"></div>
 <header class="nav-wrap"><nav class="nav container"><a class="brand" href="#resume-content"><span>MY RESUME<small>DATA ANALYST · SQL · POWER BI</small></span></a><div class="nav-links"><a href="index.html">Portfolio</a><a href="#resume-content">Resume</a></div></nav></header>
 <main class="resume-page">
-<div class="resume-toolbar"><div><div class="section-kicker">CAREER PROFILE / 2026</div><p style="margin:5px 0 0;color:#b8b8cc">Data Analyst · Advanced SQL & Power BI</p></div><div class="actions"><button class="btn btn-primary" id="downloadBtn" type="button">Download / Save PDF ↓</button><button class="btn btn-ghost" id="shareBtn" type="button">Share Resume ↗</button></div></div>
+<section class="intro-hero">
+<div class="intro-copy">
+<div class="intro-eyebrow">DATA • DISCOVERY • DECISIONS</div>
+<h2>Turning <span>data into direction.</span></h2>
+<p>I’m Saurabh Rastogi — an aspiring Data Analyst who enjoys finding the story behind the numbers. I work with SQL, Python, Excel and Power BI to explore patterns, build clear dashboards and make complex information easier to act on.</p>
+<div class="intro-tags"><span>Business & Finance</span><span>Sports Analytics</span><span>Politics & Public Data</span><span>Technology & Trends</span></div>
+</div>
+<div class="intro-side"><div class="intro-stat"><strong>01</strong><span>ASK BETTER<br>QUESTIONS</span></div><div class="intro-stat"><strong>02</strong><span>FIND THE<br>INSIGHT</span></div><div class="intro-stat"><strong>03</strong><span>MAKE IT<br>UNDERSTANDABLE</span></div></div>
+</section>
+<div class="resume-toolbar"><div><div class="section-kicker">THE PROFESSIONAL PROFILE</div><p style="margin:5px 0 0;color:#d0d8e8">Explore my experience, skills, education and selected analytics projects.</p></div><div class="actions"><button class="btn btn-primary" id="downloadBtn" type="button">Download / Save PDF ↓</button><button class="btn btn-ghost" id="shareBtn" type="button">Share Resume ↗</button></div></div>
 <article class="resume-paper" id="resume-content">
 <h1>SAURABH RASTOGI</h1><div class="resume-role">DATA ANALYST | ADVANCED SQL & POWER BI</div>
 <div class="resume-contact">+91-9536348629 · <a href="mailto:er.saurabhrastogi@gmail.com">er.saurabhrastogi@gmail.com</a><br>Portfolio: <a href="https://saurabhr27.github.io/SaurabhR27/">saurabhr27.github.io/SaurabhR27/</a> · LinkedIn: <a href="https://www.linkedin.com/in/saurabh-rastogi/">linkedin.com/in/saurabh-rastogi</a> · GitHub: <a href="https://github.com/SaurabhR27">github.com/SaurabhR27</a></div>
