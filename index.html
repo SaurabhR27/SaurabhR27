@@ -10,6 +10,51 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+<style>
+/* Focused redesign: resume showcase card only */
+.hero-art.resume-showcase{height:auto;min-height:650px;padding:35px 12px;display:flex;align-items:center;justify-content:center;perspective:1100px}
+.resume-preview-card{width:min(100%,520px);position:relative;isolation:isolate;overflow:hidden;padding:clamp(25px,4vw,42px);text-align:center;border:1px solid rgba(255,255,255,.17);border-radius:26px;background:linear-gradient(145deg,rgba(36,34,68,.97),rgba(19,27,48,.98) 58%,rgba(19,55,61,.96));box-shadow:0 35px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.13);transform:translateZ(0);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.resume-preview-card:hover{transform:translateY(-8px) rotateX(1deg);box-shadow:0 45px 110px rgba(0,0,0,.5),0 0 55px rgba(103,232,197,.12),inset 0 1px rgba(255,255,255,.16)}
+.resume-preview-card:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;top:-220px;left:50%;transform:translateX(-50%);border-radius:50%;background:#a78bfa55;filter:blur(75px)}
+.resume-preview-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.resume-file-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,var(--lime),#8ee8cb);color:#172039;font:800 13px var(--mono);box-shadow:0 7px 24px #d9ff7230}
+.resume-status{display:flex;align-items:center;gap:8px;color:#b7d8d5;font:9px var(--mono);letter-spacing:1px}
+.resume-status i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:cvPulse 1.8s infinite}
+.resume-preview-kicker{margin:24px 0 0;color:#aaa8c2;font:9px var(--mono);letter-spacing:1.5px}
+.resume-preview-kicker span{color:var(--coral);padding:0 4px}
+.cv-visual{height:165px;max-width:340px;margin:17px auto 8px;position:relative;display:flex;align-items:end;justify-content:center;padding:25px 30px 22px;isolation:isolate}
+.cv-visual-grid{position:absolute;inset:12px 0 18px;border-radius:14px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 32px,#ffffff0c 33px),linear-gradient(135deg,#a78bfa12,#67e8c512);border:1px solid #ffffff13;transform:skewY(-4deg)}
+.cv-chart-label{position:absolute;top:22px;left:25px;color:#b8c4db;font:8px var(--mono);letter-spacing:1.2px}
+.cv-chart-label span{color:var(--lime);margin-left:6px}
+.cv-bars{height:94px;width:72%;display:flex;align-items:end;gap:10px;z-index:1}
+.cv-bars i{flex:1;height:var(--bar);border-radius:5px 5px 1px 1px;background:linear-gradient(180deg,#d9ff72,#67e8c5 90%);box-shadow:0 0 18px #67e8c526;transform-origin:bottom;animation:cvGrow 1.15s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,1)*.08s)}
+.cv-bars i:nth-child(2n){background:linear-gradient(180deg,#c2a9ff,#8170d8)}
+.cv-chart-base{position:absolute;bottom:20px;width:76%;height:1px;background:#ffffff2a}
+.cv-float{position:absolute;padding:7px 10px;border:1px solid #ffffff25;border-radius:7px;background:#161b30;color:#e9e9f8;font:8px var(--mono);letter-spacing:1px;box-shadow:0 8px 22px #0005;animation:cvFloat 4s ease-in-out infinite}
+.cv-float-a{left:0;top:56px}.cv-float-b{right:-2px;top:73px;animation-delay:-1.3s}.cv-float-c{right:20px;bottom:2px;animation-delay:-2.2s}
+.cv-orbit{position:absolute;z-index:-1;pointer-events:none;border:1px solid #a78bfa20;border-radius:50%;width:390px;height:170px;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-25deg)}
+.cv-orbit-two{width:340px;height:220px;border-color:#67e8c51c;transform:translate(-50%,-50%) rotate(35deg)}
+.resume-preview-card h2{font-size:clamp(36px,4.3vw,48px);line-height:1.06;letter-spacing:-2.2px;margin:10px 0 13px;color:#fff;font-weight:800}
+.resume-preview-card h2 em{font-style:normal;color:var(--lime)}
+.resume-preview-copy{max-width:365px;margin:0 auto 23px;color:#c0c5d8;font-size:12px;line-height:1.8}
+.resume-preview-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 23px}
+.resume-preview-stats>div{padding:13px 5px;border:1px solid #ffffff16;border-radius:11px;background:#ffffff08;transition:background .25s,transform .25s}
+.resume-preview-stats>div:hover{background:#ffffff12;transform:translateY(-3px)}
+.resume-preview-stats strong{display:block;font-size:23px;letter-spacing:-1px;color:#fff}
+.resume-preview-stats small{display:block;margin-top:5px;color:#aaa8c2;font:7px var(--mono);letter-spacing:.7px}
+.resume-preview-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.resume-preview-actions .btn{justify-content:center;min-width:175px;padding:14px 16px;border-radius:9px}
+.resume-preview-actions .btn-primary{box-shadow:0 8px 25px #d9ff7222}
+.resume-preview-actions .btn-ghost{background:#ffffff08}
+.resume-preview-note{margin:17px 0 0;color:#929bb2;font-size:10px;line-height:1.6}
+@keyframes cvGrow{from{transform:scaleY(.05);opacity:.25}to{transform:scaleY(1);opacity:1}}
+@keyframes cvFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes cvPulse{50%{opacity:.45;box-shadow:0 0 3px var(--teal)}}
+@media(max-width:850px){.hero-art.resume-showcase{min-height:0;padding:20px 0 35px}}
+@media(max-width:600px){.hero-art.resume-showcase{transform:none;margin:15px 0 0;height:auto;padding:8px 0 28px}.resume-preview-card{padding:25px 19px;border-radius:20px}.resume-preview-card h2{font-size:38px}.cv-visual{height:145px}.resume-preview-stats{gap:6px}.resume-preview-stats>div{padding:11px 3px}.resume-preview-stats small{font-size:6px}.resume-preview-actions{display:grid;grid-template-columns:1fr}.resume-preview-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.resume-preview-card,.resume-preview-stats>div,.cv-bars i,.cv-float,.resume-status i{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
   <div class="noise"></div>
@@ -35,14 +80,15 @@
       </div>
       <div class="hero-art resume-showcase" aria-label="Resume preview">
         <div class="resume-preview-card">
-          <div class="resume-preview-top"><span class="resume-file-icon">CV</span><span class="resume-status">LATEST RESUME</span></div>
-          <p class="resume-preview-kicker">SAURABH RASTOGI · DATA ANALYST</p>
-          <h2>Professional<br><em>Resume.</em></h2>
-          <p class="resume-preview-copy">Advanced SQL · Power BI · Python · Excel · Business Intelligence</p>
-          <div class="resume-preview-rule"></div>
-          <div class="resume-preview-stats"><div><strong>2</strong><small>AI ANALYTICS APPS</small></div><div><strong>6+</strong><small>FEATURED PROJECTS</small></div><div><strong>2026</strong><small>UPDATED</small></div></div>
-          <div class="resume-preview-actions"><a class="btn btn-primary" href="resume.html">View & Download CV <span>↗</span></a><button class="btn btn-ghost share-cv-btn" type="button" data-share-url="resume.html">Share CV ↗</button></div>
-          <p class="resume-preview-note">Open the full CV to print or save it as a PDF.</p>
+          <div class="cv-orbit cv-orbit-one"></div><div class="cv-orbit cv-orbit-two"></div>
+          <div class="resume-preview-top"><span class="resume-file-icon">SR</span><span class="resume-status"><i></i> AVAILABLE FOR OPPORTUNITIES</span></div>
+          <p class="resume-preview-kicker">SAURABH RASTOGI <span> / </span> DATA & BUSINESS ANALYTICS</p>
+          <div class="cv-visual" aria-hidden="true"><div class="cv-visual-grid"></div><div class="cv-chart-label">INSIGHT IN MOTION <span>↗</span></div><div class="cv-bars"><i style="--bar:38%"></i><i style="--bar:57%"></i><i style="--bar:46%"></i><i style="--bar:76%"></i><i style="--bar:63%"></i><i style="--bar:94%"></i><i style="--bar:82%"></i></div><div class="cv-chart-base"></div><span class="cv-float cv-float-a">SQL</span><span class="cv-float cv-float-b">POWER BI</span><span class="cv-float cv-float-c">PYTHON</span></div>
+          <h2>Make sense<br>of <em>what matters.</em></h2>
+          <p class="resume-preview-copy">I turn complex data into clear insights, thoughtful visual stories and practical decisions.</p>
+          <div class="resume-preview-stats"><div><strong>02</strong><small>AI ANALYTICS APPS</small></div><div><strong>06+</strong><small>FEATURED PROJECTS</small></div><div><strong>2026</strong><small>PROFILE UPDATED</small></div></div>
+          <div class="resume-preview-actions"><a class="btn btn-primary" href="resume.html">Explore My Resume <span>↗</span></a><button class="btn btn-ghost share-cv-btn" type="button" data-share-url="resume.html">Share Profile ↗</button></div>
+          <p class="resume-preview-note">A closer look at my skills, experience and analytics projects.</p>
         </div>
       </div>
       <div class="hero-index">01 <span>—</span> PORTFOLIO</div>
