@@ -75,3 +75,28 @@ if (toggle && links) {
  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
  targets.forEach(el=>observer.observe(el));
 })();
+
+
+/* Reliable hero CTA actions: project scroll + resume navigation */
+(() => {
+  const isHeroAction = (el) => el && el.closest && el.closest('.hero-copy .hero-actions a.btn');
+  document.addEventListener('click', (event) => {
+    const link = isHeroAction(event.target);
+    if (!link) return;
+
+    if (link.getAttribute('href') === '#work') {
+      const projects = document.getElementById('work');
+      if (projects) {
+        event.preventDefault();
+        projects.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#work');
+      }
+      return;
+    }
+
+    if (link.getAttribute('href') === 'resume.html' || link.getAttribute('href') === './resume.html') {
+      event.preventDefault();
+      window.location.href = new URL('./resume.html', document.baseURI).href;
+    }
+  }, true);
+})();
