@@ -150,6 +150,29 @@ body{background:radial-gradient(ellipse at 15% 5%,#263b68 0,transparent 38%),lin
  .cv-print-page-two>ul:last-child{margin-bottom:0!important}
 }
 
+
+/* Final print-flow correction: never force a fixed-height page or clip CV content */
+@media print{
+ .cv-print-page{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  position:static!important;
+ }
+ .cv-print-page-one{
+  break-after:page!important;
+  page-break-after:always!important;
+ }
+ .cv-print-page-two{
+  break-before:auto!important;
+  page-break-before:auto!important;
+ }
+ .resume-paper{overflow:visible!important}
+}
+
 </style>
 </head>
 <body>
