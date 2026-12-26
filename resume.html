@@ -86,6 +86,32 @@ body{background:radial-gradient(ellipse at 15% 5%,#263b68 0,transparent 38%),lin
  .resume-paper h2,.resume-entry-head{break-after:avoid-page}
 }
 
+
+/* Refined print header: centered name, role and contact links */
+@media print{
+ .resume-paper{font-family:Manrope,Arial,sans-serif!important}
+ .resume-paper h1{
+  text-align:center!important;font-size:24pt!important;letter-spacing:1.2px!important;
+  color:#152b4c!important;margin:2mm 0 2mm!important;font-weight:800!important;
+ }
+ .resume-role{
+  display:block!important;width:max-content!important;max-width:100%!important;
+  margin:0 auto 3mm!important;padding:5px 12px!important;
+  border-radius:20px!important;background:#eaf4f5!important;color:#245b78!important;
+  font-size:8pt!important;letter-spacing:1.25px!important;text-align:center!important;
+ }
+ .resume-contact{
+  text-align:center!important;font-size:7.6pt!important;line-height:1.55!important;
+  padding:2.5mm 0 3mm!important;margin:0 auto 2mm!important;
+  border-top:1px solid #d7e2ec!important;border-bottom:2px solid #9bc9ca!important;
+  max-width:100%!important;color:#52647b!important;
+ }
+ .resume-contact a{
+  color:#2459a6!important;font-weight:700!important;text-decoration:none!important;
+ }
+ .resume-paper h2{color:#1c477c!important}
+}
+
 </style>
 </head>
 <body>
