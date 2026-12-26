@@ -272,10 +272,81 @@
  .hero-copy h1{font-size:37px !important}
 }
 
+
+/* Subtle data-visualisation atmosphere across the portfolio */
+.data-atmosphere{
+ position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+ opacity:.48;mix-blend-mode:screen;
+}
+.data-atmosphere svg{width:100%;height:100%;display:block}
+.noise{z-index:0!important;opacity:.025!important}
+.nav-wrap,main,.footer{position:relative;z-index:1}
+.hero,.section,.work-section,.contact-section{position:relative;isolation:isolate}
+.hero:before,.hero:after,.about:after,.toolkit:after,.credentials:after{pointer-events:none}
+.hero-copy,.hero-art,.hero-actions{position:relative;z-index:2}
+.hero-actions .btn{cursor:pointer;pointer-events:auto;position:relative;z-index:5}
+.hero-actions .btn-primary{box-shadow:0 10px 28px rgba(217,255,114,.18),inset 0 1px rgba(255,255,255,.25)}
+.hero-actions .btn-ghost{background:rgba(255,255,255,.055);backdrop-filter:blur(8px)}
+.hero-actions .btn:hover{box-shadow:0 14px 32px rgba(103,232,197,.16)}
+/* Give each content area a restrained analytics motif */
+.about:after,.toolkit:after,.credentials:after{
+ content:"";position:absolute;right:3%;top:12%;width:190px;height:190px;border-radius:50%;
+ background:conic-gradient(from 20deg,rgba(103,232,197,.10) 0 24%,transparent 24% 28%,rgba(167,139,250,.12) 28% 62%,transparent 62% 68%,rgba(217,255,114,.09) 68% 84%,transparent 84%);
+ mask:radial-gradient(circle,transparent 0 48%,#000 49% 50%,transparent 51%);
+ opacity:.65;pointer-events:none;z-index:-1
+}
+.work-section:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+ background-image:linear-gradient(rgba(140,170,220,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,220,.10) 1px,transparent 1px);
+ background-size:44px 44px;
+ mask-image:linear-gradient(90deg,transparent,black 22%,black 78%,transparent)
+}
+.contact-section:after{
+ content:"";position:absolute;right:4%;top:14%;width:250px;height:130px;opacity:.14;pointer-events:none;
+ background:linear-gradient(135deg,transparent 45%,#67e8c5 46% 47%,transparent 48%),
+ repeating-linear-gradient(to bottom,transparent 0 25px,rgba(167,139,250,.45) 26px 27px)
+}
+@media(max-width:760px){
+ .data-atmosphere{opacity:.22}
+ .about:after,.toolkit:after,.credentials:after{width:115px;height:115px;right:-25px;top:8%}
+ .contact-section:after{right:-65px;opacity:.09}
+}
+@media(prefers-reduced-motion:reduce){.data-atmosphere{display:none}}
+
 </style>
 </head>
 <body>
   <div class="noise"></div>
+<div class="data-atmosphere" aria-hidden="true">
+    <svg viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="dataGrid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#9db6ff" stroke-opacity=".10" stroke-width="1"/></pattern>
+        <linearGradient id="lineGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67e8c5"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+        <filter id="softGlow"><feGaussianBlur stdDeviation="4"/></filter>
+      </defs>
+      <rect width="1600" height="1100" fill="url(#dataGrid)"/>
+      <g fill="none" stroke="url(#lineGlow)" stroke-width="3" opacity=".25">
+        <path d="M30 290 C130 250 165 330 260 280 S410 190 510 250 660 330 760 230 930 180 1030 230 1190 170 1300 215 1460 135 1570 175"/>
+        <path d="M40 860 C150 820 210 900 320 830 S500 770 610 820 760 740 870 790 1030 700 1150 760 1340 680 1570 730" stroke-dasharray="8 13"/>
+      </g>
+      <g fill="#67e8c5" opacity=".28">
+        <circle cx="260" cy="280" r="5"/><circle cx="510" cy="250" r="5"/><circle cx="760" cy="230" r="5"/><circle cx="1030" cy="230" r="5"/><circle cx="1300" cy="215" r="5"/>
+      </g>
+      <g transform="translate(1320 390)" opacity=".18">
+        <circle r="92" fill="none" stroke="#a78bfa" stroke-width="30"/>
+        <path d="M0 -92 A92 92 0 0 1 83 39 L0 0Z" fill="#67e8c5"/>
+        <path d="M83 39 A92 92 0 0 1 -45 80 L0 0Z" fill="#d9ff72"/>
+        <circle r="44" fill="#11172a"/>
+      </g>
+      <g transform="translate(190 700)" opacity=".17" fill="#a78bfa">
+        <rect x="0" y="90" width="22" height="70" rx="4"/><rect x="36" y="55" width="22" height="105" rx="4"/><rect x="72" y="20" width="22" height="140" rx="4"/><rect x="108" y="72" width="22" height="88" rx="4"/><rect x="144" y="0" width="22" height="160" rx="4"/>
+      </g>
+      <g fill="none" stroke="#67e8c5" stroke-width="2" opacity=".16">
+        <path d="M1110 830h330M1110 860h250M1110 890h290"/>
+        <path d="M1110 830l45-35 40 15 55-62 50 28 60-90 80 25"/>
+      </g>
+    </svg>
+  </div>
   <header class="nav-wrap">
     <nav class="nav container">
       <a class="brand" href="#home"><span>SAURABH RASTOGI<small>DATA · BUSINESS · AI</small></span></a>
@@ -380,21 +451,7 @@
   <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">S<span>.</span></span><span>SAURABH RASTOGI<small>DATA · BUSINESS · AI</small></span></a><span>DESIGNED WITH CURIOSITY. BUILT WITH DATA.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
   <script src="script.js"></script>
 
-<script>
-/* Explicit hero actions: smooth-scroll to projects and navigate to the resume page */
-(() => {
- const workButton=document.querySelector('.hero-copy .hero-actions a[href="#work"]');
- const resumeButton=document.querySelector('.hero-copy .hero-actions a[href="resume.html"]');
- if(workButton) workButton.addEventListener('click',event=>{
-   const target=document.getElementById('work');
-   if(target){event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#work');}
- });
- if(resumeButton) resumeButton.addEventListener('click',event=>{
-   event.preventDefault();
-   window.location.assign(new URL('resume.html',window.location.href).href);
- });
-})();
-</script>
+
 
   <script>document.querySelectorAll(".share-cv-btn").forEach(b=>b.addEventListener("click",async()=>{const url=new URL(b.dataset.shareUrl,location.href).href;try{if(navigator.share){await navigator.share({title:"Saurabh Rastogi — Resume",text:"View my Data Analyst resume.",url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);b.textContent="Link copied ✓";}else{window.prompt("Copy this resume link:",url);}}catch(e){if(e.name!=="AbortError")window.prompt("Copy this resume link:",url);}}));</script>
 </body>
